@@ -25,4 +25,12 @@ enum LocationMock {
     ) -> LocationInfo {
         LocationInfo(id: id, name: name)
     }
+
+    static let earth = LocationInfo(
+        id: 20,
+        name: "Earth (C-137)",
+        type: "Planet",
+        dimension: "Dimension C-137",
+        residentCount: 27
+    )
 }

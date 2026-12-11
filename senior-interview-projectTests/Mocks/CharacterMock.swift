@@ -36,4 +36,16 @@ enum CharacterMock {
     ) -> Character {
         Character(id: id, name: name, status: status, originLocationId: originLocationId)
     }
+    
+    static let rick = Character(
+        id: 1,
+        name: "Rick Sanchez",
+        status: "Alive",
+        species: "Human",
+        gender: "Male",
+        imageURL: URL(string: "https://rickandmortyapi.com/api/character/avatar/1.jpeg"),
+        originName: "Earth (C-137)",
+        originLocationId: 20,
+        episodeCount: 51
+    )
 }

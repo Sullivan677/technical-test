@@ -2,9 +2,6 @@ import Combine
 import Foundation
 import RxSwift
 
-/// ViewModel of the character detail screen (SwiftUI).
-///
-/// ⚠️ FEATURE TO COMPLETE — CANDIDATE ⚠️
 @MainActor
 final class CharacterDetailViewModel: ObservableObject {
     struct Content: Equatable {
@@ -28,7 +25,7 @@ final class CharacterDetailViewModel: ObservableObject {
     private let characterId: Int
     private let dependencies: Dependencies
     private let disposeBag = DisposeBag()
-    
+
     // MARK: Constructors
 
     init(characterId: Int, dependencies: Dependencies) {
@@ -60,7 +57,6 @@ final class CharacterDetailViewModel: ObservableObject {
                                 location: location
                             )
                         }
-                    
                 })
             .observe(on: MainScheduler.instance)
             .subscribe(onSuccess: { [weak self] content in
