@@ -26,7 +26,10 @@ final class CharactersListCoordinator: BaseNavigationCoordinator<CharactersListV
     }
 
     private func showDetail(for character: Character) {
-        // ⚠️ TODO (candidate) — Step 3: present the character detail via a
-        // CharacterDetailCoordinator.
+        let detailCoordinator = CharacterDetailCoordinator(
+            navigationController: navigationController,
+            character: character
+        )
+        start(coordinator: detailCoordinator)
     }
 }
