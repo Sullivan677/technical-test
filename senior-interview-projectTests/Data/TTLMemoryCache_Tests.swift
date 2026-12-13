@@ -8,14 +8,43 @@ import XCTest
 final class TTLMemoryCache_Tests: XCTestCase {
 
     func test_insertThenValue_returnsValueBeforeExpiry() throws {
-        throw XCTSkip("To be implemented by the candidate.")
+        // given
+        var currentDate = Date(timeIntervalSince1970: 0)
+        let sut = TTLMemoryCache<String, Int>(ttl: 60, now: { currentDate })
+        sut.insert(42, forKey: "answer")
+
+        // when
+        currentDate += 59
+
+        // then
+        XCTAssertEqual(sut.value(forKey: "answer"), 42)
+        XCTAssertNil(sut.value(forKey: "unknown"))
     }
 
     func test_value_returnsNilAfterTTLExpired() throws {
-        throw XCTSkip("To be implemented by the candidate.")
+        // given
+        var currentDate = Date(timeIntervalSince1970: 0)
+        let sut = TTLMemoryCache<String, Int>(ttl: 60, now: { currentDate })
+        sut.insert(42, forKey: "answer")
+
+        // when
+        currentDate += 60
+
+        // then
+        XCTAssertNil(sut.value(forKey: "answer"))
     }
 
     func test_removeAll_clearsCache() throws {
-        throw XCTSkip("To be implemented by the candidate.")
+        // given
+        let sut = TTLMemoryCache<String, Int>(ttl: 60)
+        sut.insert(1, forKey: "a")
+        sut.insert(2, forKey: "b")
+
+        // when
+        sut.removeAll()
+
+        // then
+        XCTAssertNil(sut.value(forKey: "a"))
+        XCTAssertNil(sut.value(forKey: "b"))
     }
 }
