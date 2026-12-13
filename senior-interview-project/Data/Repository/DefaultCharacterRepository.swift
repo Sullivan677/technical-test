@@ -3,8 +3,6 @@ import RxSwift
 
 final class DefaultCharacterRepository: CharacterRepository {
     private let api: RickAndMortyAPI
-
-    // Caches available for the integration (Step 4). Unused for now.
     private let charactersCache: TTLMemoryCache<String, [Character]>
     private let characterCache: TTLMemoryCache<Int, Character>
     private let locationCache: TTLMemoryCache<Int, LocationInfo>

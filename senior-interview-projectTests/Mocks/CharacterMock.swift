@@ -36,7 +36,7 @@ enum CharacterMock {
     ) -> Character {
         Character(id: id, name: name, status: status, originLocationId: originLocationId)
     }
-    
+
     static let rick = Character(
         id: 1,
         name: "Rick Sanchez",

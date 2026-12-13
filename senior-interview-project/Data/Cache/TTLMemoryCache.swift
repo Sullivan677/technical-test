@@ -1,7 +1,5 @@
 import Foundation
 
-/// The clock is injectable (`now`) so expiration can be tested without relying
-/// on real time. The implementation must be **thread-safe**.
 final class TTLMemoryCache<Key: Hashable, Value> {
 
     private let ttl: TimeInterval
@@ -11,12 +9,14 @@ final class TTLMemoryCache<Key: Hashable, Value> {
     private var values: [Key: Value] = [:]
     private var expiryDates: [Key: Date] = [:]
 
-    init(ttl: TimeInterval, now: @escaping () -> Date = { Date() }) {
+    init(
+        ttl: TimeInterval,
+        now: @escaping () -> Date = { Date() }
+    ) {
         self.ttl = ttl
         self.now = now
     }
 
-    /// Returns the value if present **and** not expired, otherwise `nil`.
     func value(forKey key: Key) -> Value? {
         lock.lock()
         defer { lock.unlock() }
@@ -27,7 +27,6 @@ final class TTLMemoryCache<Key: Hashable, Value> {
         return values[key]
     }
 
-    /// Inserts a value, timestamped for expiration.
     func insert(_ value: Value, forKey key: Key) {
         lock.lock()
         defer { lock.unlock() }
