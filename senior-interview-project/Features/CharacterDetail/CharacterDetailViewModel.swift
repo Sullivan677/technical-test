@@ -21,6 +21,9 @@ final class CharacterDetailViewModel: ObservableObject {
     @Published
     private(set) var state: LoadingState<Content> = .idle
 
+    @Published
+    private(set) var isFavorite = false
+
     private let characterId: Int
     private let dependencies: Dependencies
     private let disposeBag = DisposeBag()
@@ -34,6 +37,7 @@ final class CharacterDetailViewModel: ObservableObject {
 
     func onAppear() {
         guard state == .idle else { return }
+        observeFavorites()
         load()
     }
 
@@ -67,5 +71,23 @@ final class CharacterDetailViewModel: ObservableObject {
             }
             )
             .disposed(by: disposeBag)
+    }
+
+    private func observeFavorites() {
+        let characterId = characterId
+
+        dependencies.favorites
+            .map { $0.contains(characterId) }
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] isFavorite in
+                self?.isFavorite = isFavorite
+            })
+            .disposed(by: disposeBag)
+    }
+
+    // MARK: Actions
+
+    func toggleFavorite() {
+        dependencies.toggleFavorite(characterId)
     }
 }

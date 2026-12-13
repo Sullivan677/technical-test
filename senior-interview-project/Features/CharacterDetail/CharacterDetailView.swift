@@ -17,11 +17,21 @@ struct CharacterDetailView: View {
                     .padding()
                     .frame(maxWidth: .infinity)
                 }
+                .toolbar { favoriteButton }
             case .failed(let message):
                 Text(message)
             }
         }
         .onAppear { viewModel.onAppear() }
+    }
+
+    private var favoriteButton: some View {
+        Button {
+            viewModel.toggleFavorite()
+        } label: {
+            Image(systemName: viewModel.isFavorite ? "heart.fill" : "heart")
+                .foregroundStyle(viewModel.isFavorite ? .red : .gray)
+        }
     }
 
     private func header(content: CharacterDetailViewModel.Content) -> some View {

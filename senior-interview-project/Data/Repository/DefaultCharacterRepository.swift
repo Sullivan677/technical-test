@@ -1,11 +1,6 @@
 import Foundation
 import RxSwift
 
-/// Default `CharacterRepository` implementation.
-///
-/// Provided and working: it calls the API then maps `Entity` values to domain
-/// models. The **cache** is not wired yet — that is the candidate's job
-/// (Step 4). As it stands, every access re-fetches from the network.
 final class DefaultCharacterRepository: CharacterRepository {
     private let api: RickAndMortyAPI
 

@@ -42,13 +42,15 @@ final class CharactersListViewModel: BaseViewModel {
         self.dependencies = dependencies
 
         let loadImage = dependencies.loadImage
-        // ⚠️ TODO (candidate) — Step 5: reflect the favorite state in the cells by
-        // combining `charactersRelay` with `dependencies.favorites`
-        // (`Observable.combineLatest`). For now `isFavorite` stays `false`.
-        cells = charactersRelay
-            .map { characters in
+        cells = Observable
+            .combineLatest(charactersRelay, dependencies.favorites)
+            .map { characters, favorites in
                 characters.map {
-                    CharacterCellViewModel(character: $0, isFavorite: false, loadImage: loadImage)
+                    CharacterCellViewModel(
+                        character: $0,
+                        isFavorite: favorites.contains($0.id),
+                        loadImage: loadImage
+                    )
                 }
             }
         isLoading = loadingRelay.asObservable()

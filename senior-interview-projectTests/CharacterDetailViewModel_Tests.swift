@@ -42,6 +42,8 @@ final class CharacterDetailViewModel_Tests: BaseTestCase {
             }
             .store(in: &cancellables)
     }
+    
+    // MARK: Lifecycle
 
     func test_onAppear_success_publishesLoadedStateWithCharacterAndOrigin() {
         // given
@@ -115,5 +117,41 @@ final class CharacterDetailViewModel_Tests: BaseTestCase {
         XCTAssertEqual(content.character, characterWithUnknownOrigin)
         XCTAssertNil(content.location)
         XCTAssertTrue(repository.requestedLocationIds.isEmpty)
+    }
+    
+    // MARK: Actions
+
+    func test_toggleFavorite_unfavoritedCharacter_favorited() {
+        // given
+        let favoritesStore = FakeFavoritesStore(initial: [])
+        let sut = makeSUT(
+            characterId: 1,
+            repository: FakeCharacterRepository(),
+            favorites: favoritesStore.favorites,
+            toggleFavorite: favoritesStore.toggle
+        )
+
+        // when
+        sut.toggleFavorite()
+
+        // then
+        XCTAssertTrue(favoritesStore.contains(1))
+    }
+
+    func test_toggleFavorite_favoritedCharacter_unfavorited() {
+        // given
+        let favoritesStore = FakeFavoritesStore(initial: [1])
+        let sut = makeSUT(
+            characterId: 1,
+            repository: FakeCharacterRepository(),
+            favorites: favoritesStore.favorites,
+            toggleFavorite: favoritesStore.toggle
+        )
+
+        // when
+        sut.toggleFavorite()
+
+        // then
+        XCTAssertFalse(favoritesStore.contains(1))
     }
 }
